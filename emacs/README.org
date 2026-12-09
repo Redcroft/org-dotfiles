@@ -1047,9 +1047,9 @@
   (use-package gruvbox-theme
     :config
     (set-face-attribute 'default nil
-                        :family "BlexMono NF"
-                        :height 140
-                        :weight 'Medium)
-    (setq-default line-spacing 0.10)
+                        :family "JetBrainsMono NF"
+                        :height 130
+                        :weight 'Semibold)
+    (setq-default line-spacing 0.00)
     (load-theme 'gruvbox-dark-hard))
 #+end_src

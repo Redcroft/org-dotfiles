@@ -1044,13 +1044,12 @@
   (use-package doom-modeline
     :config (doom-modeline-mode))
 
-  (use-package catppuccin-theme
+  (use-package gruvbox-theme
     :config
     (set-face-attribute 'default nil
                         :family "BlexMono NF"
                         :height 140
                         :weight 'Medium)
     (setq-default line-spacing 0.10)
-    (setq catppuccin-flavor 'mocha)
-    (load-theme 'catppuccin))
+    (load-theme 'gruvbox-dark-hard))
 #+end_src

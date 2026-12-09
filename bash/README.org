@@ -95,6 +95,10 @@ non-interactive ones. Directories are added only if they exist.
     path_prepend "$HOME/.repos/Odin"
     path_prepend "$HOME/.repos/ols"
   fi
+  if [ -d "$HOME/.repos/zig" ]; then
+    path_prepend "$HOME/.repos/zig"
+    path_prepend "$HOME/.repos/zls"
+  fi
 
   if [ -d /usr/lib/jvm/java-21-openjdk ]; then
       export JAVA_HOME=/usr/lib/jvm/java-21-openjdk

@@ -13,7 +13,7 @@
 
 #+begin_src conf :tangle (if (not (string= system-name "red")) "~/.config/pipewire/pipewire.conf.d/50-network.conf" "")
   context.exec = [
-    { path = "pactl" args = "load-module module-native-protocol-tcp listen=0.0.0.0 port=4714 auth-anonymous=1" }
+    { path = "pactl" args = "load-module module-native-protocol-tcp listen=0.0.0.0 auth-anonymous=1" }
   ]
 #+end_src
 
@@ -66,7 +66,7 @@ gain of 0.5012 (= 10^(-6/20)), applied pre-DAC so the S24 output stage never
 clips on the EQ boost. Software node volume stays at 1.0 (0 dB) — use the Fosi
 ZH3's analog knob for listening level.
 
-#+begin_src conf :tangle "~/.config/pipewire/pipewire.conf.d/98-eq-he400se.conf"
+#+begin_src conf :tangle no :tgle "~/.config/pipewire/pipewire.conf.d/98-eq-he400se.conf"
   context.modules = [
       { name = libpipewire-module-filter-chain
           args = {
@@ -155,11 +155,11 @@ ZH3's analog knob for listening level.
                   audio.position = [ FL FR ]
 #+end_src
 
-#+begin_src conf :tangle (if (string= system-name "heimdall") "~/.config/pipewire/pipewire.conf.d/98-eq-he400se.conf" "")
+#+begin_src conf :tangle no :tgle (if (string= system-name "heimdall") "~/.config/pipewire/pipewire.conf.d/98-eq-he400se.conf" "")
                   node.target    = "alsa_output.usb-Fosi_Fosi_Audio_ZH3-00.analog-stereo"
 #+end_src
 
-#+begin_src conf :tangle "~/.config/pipewire/pipewire.conf.d/98-eq-he400se.conf"
+#+begin_src conf :tangle no :tgle "~/.config/pipewire/pipewire.conf.d/98-eq-he400se.conf"
               }
           }
       }
@@ -278,7 +278,7 @@ ZH3's analog knob for listening level.
                    audio.position = [ FL FR ]
 #+end_src
 
-#+begin_src conf :tangle "~/.config/pipewire/pipewire.conf.d/99-spatial-hrir.conf"
+#+begin_src conf :tangle no :tgle "~/.config/pipewire/pipewire.conf.d/99-spatial-hrir.conf"
                        node.target    = "effect_input.eq-he400se"
 #+end_src
 

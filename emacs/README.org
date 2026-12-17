@@ -1044,12 +1044,13 @@
   (use-package doom-modeline
     :config (doom-modeline-mode))
 
-  (use-package gruvbox-theme
+  (use-package doom-themes
     :config
     (set-face-attribute 'default nil
                         :family "JetBrainsMono NF"
-                        :height 130
+                        :height 110
                         :weight 'Semibold)
     (setq-default line-spacing 0.00)
-    (load-theme 'gruvbox-dark-hard))
+    (load-theme 'doom-horizon))
+  
 #+end_src

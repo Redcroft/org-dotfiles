@@ -114,6 +114,7 @@ non-interactive ones. Directories are added only if they exist.
   export EDITOR="${EDITOR:-nvim}"
   export VISUAL="${VISUAL:-emacs}"
   export LESS="${LESS:--R}"
+  export SWAY_UNSUPPORTED_GPU=true
 
   [ -r "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 

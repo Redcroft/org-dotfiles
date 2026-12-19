@@ -50,10 +50,6 @@ after startup.
 #+end_src
 
 ** Look and feel
-Gaps follow hyprframe (~frame_gap~ 12, ~gaps_out~ 12). Pixel borders, no
-titlebars on tiled windows; tabbed layout still draws a titlebar (hyprframe
-tabs). Indicator colour is the frame purple; window border is the cyan
-active border.
 
 #+begin_src conf :tangle "~/.config/sway/config"
   font pango:GeistMono NF Semibold 13
@@ -100,7 +96,7 @@ active border.
 
   focus_follows_mouse yes
   focus_wrapping yes
-  mouse_warping container
+  mouse_warping no
   workspace_auto_back_and_forth no
 
   floating_modifier $mod normal
@@ -192,12 +188,6 @@ Emacs-style movement, hyprframe split / cycle / close.
   bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+
   bindsym --locked XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
   bindsym --locked --no-repeat XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
-
-  bindsym --locked XF86MonBrightnessUp exec brightnessctl s +2%
-  bindsym --locked XF86MonBrightnessDown exec brightnessctl s 2%-
-  bindsym --locked --no-repeat $mod+XF86MonBrightnessUp exec brightnessctl s 15%
-  bindsym --locked --no-repeat $mod+XF86MonBrightnessDown exec brightnessctl s 0%
-  bindsym --locked --no-repeat $mod+Shift+XF86MonBrightnessUp exec brightnessctl s 100%
 #+end_src
 
 ** Window rules
@@ -264,21 +254,26 @@ Runtime hostname switch, same machines as Hyprland.
   case "$hostname" in
       heimdall)
           swaymsg -q output DP-1 mode 3440x1440@175Hz pos 0 0 scale 1 adaptive_sync off
-          swaymsg -q output DP-1 render_bit_depth 10 2>/dev/null || true
-          swaymsg -q output DP-1 color_profile srgb 2>/dev/null || true
-          if ! pgrep -x openrgb >/dev/null 2>&1; then
-              openrgb --profile off.orp >/dev/null 2>&1 &
-          fi
+  	swaymsg -q "bindsym --locked XF86MonBrightnessUp exec ~/.cargo/bin/monitorctl b -i 5"
+  	swaymsg -q "bindsym --locked XF86MonBrightnessDown exec ~/.cargo/bin/monitorctl b -d 5"
+  	swaymsg -q "bindsym --locked --no-repeat $mod+XF86MonBrightnessUp exec ~/.cargo/bin/monitorctl b 25"
+  	swaymsg -q "bindsym --locked --no-repeat $mod+XF86MonBrightnessDown exec ~/.cargo/bin/monitorctl b 0"
+  	swaymsg -q "bindsym --locked --no-repeat $mod+Shift+XF86MonBrightnessUp exec ~/.cargo/bin/monitorctl b 100"
           ;;
       red)
           swaymsg -q output eDP-1 mode 1920x1080 pos 0 0 scale 1
           swaymsg -q "bindsym --no-repeat Mod4+Shift+w exec qutebrowser"
+  	swaymsg -q "bindsym --locked XF86MonBrightnessUp exec brightnessctl s +2%"
+  	swaymsg -q "bindsym --locked XF86MonBrightnessDown exec brightnessctl s 2%-"
+  	swaymsg -q "bindsym --locked --no-repeat $mod+XF86MonBrightnessUp exec brightnessctl s 15%"
+  	swaymsg -q "bindsym --locked --no-repeat $mod+XF86MonBrightnessDown exec brightnessctl s 0%"
+  	swaymsg -q "bindsym --locked --no-repeat $mod+Shift+XF86MonBrightnessUp exec brightnessctl s 100%"
           ;;
       poseidon)
           swaymsg -q output DP-2 mode 3840x2160 pos 0 0 scale 1
           swaymsg -q output DP-1 mode 3840x2160 pos 3840 0 scale 1
           ;;
-      *)
+      ,*)
           swaymsg -q output '*' mode preferred
           ;;
   esac

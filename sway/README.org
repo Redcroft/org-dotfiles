@@ -5,20 +5,6 @@
 #+PROPERTY: Header-args :tangle-mode (identity #o444) :mkdirp yes :noweb yes
 #+auto_tangle: t
 
-Sway analogue of the Hyprland + hyprframe setup. Same keys, apps, gaps, and
-host-specific monitors. Sway has no empty frames: ~$mod+h~ / ~$mod+v~ set the
-split for the next window, and ~$mod+x~ merges the focused container into a
-sibling (hyprframe ~close_frame~).
-
-* Wallpaper path
-#+NAME: wallpaper-path
-#+begin_src emacs-lisp :tangle no
-  (expand-file-name "../wallpaper.jpg" (file-name-directory (or (buffer-file-name) default-directory)))
-#+end_src
-
-#+RESULTS: wallpaper-path
-: /home/lambda/.repos/org-dotfiles/wallpaper.jpg
-
 * Config
 ** Variables
 #+begin_src conf :tangle "~/.config/sway/config"
@@ -43,8 +29,8 @@ Default black background and wallpaper; ~host.sh~ applies per-machine modes
 after startup.
 
 #+begin_src conf :tangle "~/.config/sway/config" :noweb yes
-  output * bg <<wallpaper-path()>> fill #000000
-  output * allow_tearing yes
+  output * bg /home/lambda/.repos/org-dotfiles/wallpaper.jpg fill #000000
+  output * allow_tearing no
 
   xwayland enable
 #+end_src
@@ -60,10 +46,10 @@ after startup.
   titlebar_border_thickness 0
   hide_edge_borders none
 
-  gaps inner 12
-  gaps outer 12
-  smart_gaps off
-  smart_borders off
+  gaps inner 6
+  gaps outer 6
+  smart_gaps on
+  smart_borders on
 
   # class                 border    backgr    text      indicator child_border
   client.focused          $acc      $acc      $bg       $frame    $acc
@@ -72,8 +58,6 @@ after startup.
   client.urgent           $urg      $urg      $bg       $urg      $urg
   client.placeholder      $bg       $bg       $fg       $bg       $bg
   client.background       $bg
-
-  seat * xcursor_theme macOS 32
 #+end_src
 
 ** Input
@@ -225,8 +209,6 @@ Emacs-style movement, hyprframe split / cycle / close.
   exec mako
   exec foot --app-id=scratchpad --title=Scratchpad -e tmux
   exec gsettings set org.gnome.desktop.interface color-scheme prefer-dark
-  exec gsettings set org.gnome.desktop.interface cursor-theme macOS
-  exec gsettings set org.gnome.desktop.interface cursor-size 32
   exec udiskie
   exec waybar -c $HOME/.config/sway/waybar.json -s $HOME/.config/waybar/style.css
 
